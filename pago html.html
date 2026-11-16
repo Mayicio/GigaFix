@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pago seguro | GigaFix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="index.html">Giga<span>Fix</span></a>
+    <span style="color:#fff">🔒 Pago seguro</span>
+  </div>
+</header>
+
+<div class="container checkout">
+  <div class="panel">
+    <h2>💳 Datos de pago</h2>
+    <div class="demo">⚠ Simulación académica: no ingreses datos reales de tarjeta.</div>
+    <div class="brands">
+      <span class="brand visa" id="b-visa">VISA</span>
+      <span class="brand mc" id="b-mc">Mastercard</span>
+      <span class="brand amex" id="b-amex">AMEX</span>
+    </div>
+    <form id="f">
+      <label>Nombre en la tarjeta</label>
+      <input required placeholder="Mario Pérez">
+      <label>Correo electrónico</label>
+      <input type="email" required placeholder="mario@correo.com">
+      <label>Número de tarjeta</label>
+      <input id="num" required inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+      <div class="cols">
+        <div><label>Vencimiento</label><input id="exp" required maxlength="5" placeholder="MM/AA"></div>
+        <div><label>CVV 🔒</label><input required maxlength="4" inputmode="numeric" placeholder="123" type="password"></div>
+      </div>
+      <button class="btn pay" type="submit">🔒 Pagar $17.79</button>
+    </form>
+    <div class="ok" id="ok">
+      <h3>✅ ¡Pago simulado exitoso!</h3>
+      <p>Tu dinero queda en resguardo hasta que apruebes el trabajo. El profesional ya fue notificado.</p>
+    </div>
+    <div class="seals">
+      <span>🔒 Cifrado SSL 256-bit</span>
+      <span>🛡 Compra protegida (Escrow)</span>
+      <span>✔ Garantía de satisfacción</span>
+      <span>🏦 Pagos verificados</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🧾 Resumen del pedido</h2>
+    <p style="margin:12px 0"><b>🎨 Banner para redes sociales</b><br><small>Paquete Básico · Entrega en menos de 48 h</small></p>
+    <div class="sumrow"><span>Servicio</span><span>$15.00</span></div>
+    <div class="sumrow"><span>Tarifa de servicio (12%)</span><span>$1.80</span></div>
+    <div class="sumrow"><span>Protección de compra (escrow)</span><span>$0.99</span></div>
+    <div class="sumrow t"><span>Total</span><span>$17.79</span></div>
+    <p style="margin-top:16px;color:#6B778C;font-size:.85rem">Tu pago se libera al profesional solo cuando confirmes que el trabajo quedó funcional.</p>
+  </div>
+</div>
+
+<footer>© 2026 GigaFix · Proyecto académico</footer>
+
+<script>
+const num=document.getElementById('num'), exp=document.getElementById('exp');
+num.addEventListener('input',()=>{
+  let v=num.value.replace(/\D/g,'').slice(0,16);
+  num.value=v.replace(/(.{4})/g,'$1 ').trim();
+  ['visa','mc','amex'].forEach(b=>document.getElementById('b-'+b).classList.remove('on'));
+  if(/^4/.test(v)) document.getElementById('b-visa').classList.add('on');
+  else if(/^(5[1-5]|2[2-7])/.test(v)) document.getElementById('b-mc').classList.add('on');
+  else if(/^3[47]/.test(v)) document.getElementById('b-amex').classList.add('on');
+});
+exp.addEventListener('input',()=>{
+  let v=exp.value.replace(/\D/g,'').slice(0,4);
+  exp.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v;
+});
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('ok').style.display='block';
+  e.target.querySelector('button').disabled=true;
+});
+</script>
+</body>
+</html>
