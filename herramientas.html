@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas gratis | GigaFix</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tool{display:none}.tool.on{display:block}
+input[type=checkbox]{width:auto;margin-right:6px}
+input[type=range]{padding:0;border:0}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.opts label{margin:0;font-weight:600}
+.out{display:flex;gap:10px;margin-top:14px}
+.out input{font-family:monospace}
+.note{color:var(--gris);font-size:.85rem;margin-top:10px}
+.res{margin-top:16px;text-align:center}
+.res img,.res canvas{max-width:100%;height:auto}
+#qr-out{display:flex;justify-content:center;margin-top:16px}
+.diag{width:100%;border-collapse:collapse;margin-top:12px}
+.diag td{padding:9px 6px;border-bottom:1px dashed #d5dbe7}
+.diag td:last-child{text-align:right;font-weight:700;color:var(--azul)}
+.verdict{margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--fondo);font-weight:600}
+.cta{margin-top:40px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="index.html">Giga<span>Fix</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-wa-nav" href="index.html">← Volver al inicio</a>
+      <a class="btn" href="pago.html">Contratar ahora</a>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="container">
+    <h2>Herramientas gratis</h2>
+    <p class="sub">Funcionan al instante en tu navegador. No necesitas cuenta y tus archivos no se suben a ningún servidor.</p>
+
+    <div class="cats" id="tabs" style="justify-content:center">
+      <button type="button" class="cat-btn on" data-t="pass">Contraseñas seguras</button>
+      <button type="button" class="cat-btn" data-t="img">Comprimir imágenes</button>
+      <button type="button" class="cat-btn" data-t="qr">Código QR y WhatsApp</button>
+      <button type="button" class="cat-btn" data-t="diag">Diagnóstico de tu equipo</button>
+    </div>
+
+    <!-- CONTRASEÑAS -->
+    <div class="calc-card tool on" id="pass">
+      <h3>Generador de contraseñas</h3>
+      <label for="p-len">Longitud: <b id="p-len-v">16</b> caracteres</label>
+      <input type="range" id="p-len" min="8" max="40" value="16">
+      <div class="opts">
+        <label><input type="checkbox" id="p-up" checked>Mayúsculas</label>
+        <label><input type="checkbox" id="p-num" checked>Números</label>
+        <label><input type="checkbox" id="p-sym" checked>Símbolos</label>
+      </div>
+      <div class="out">
+        <input type="text" id="p-out" readonly aria-label="Contraseña generada">
+        <button type="button" class="btn" id="p-copy">Copiar</button>
+      </div>
+      <p class="verdict" id="p-str"></p>
+      <button type="button" class="btn" id="p-gen" style="margin-top:14px">Generar otra</button>
+    </div>
+
+    <!-- IMAGENES -->
+    <div class="calc-card tool" id="img">
+      <h3>Comprimir y convertir imágenes</h3>
+      <label for="i-file">Elige una imagen (JPG, PNG o WebP)</label>
+      <input type="file" id="i-file" accept="image/*">
+      <div class="calc-grid">
+        <div><label for="i-fmt">Formato de salida</label>
+          <select id="i-fmt"><option value="image/webp">WebP (más liviano)</option><option value="image/jpeg">JPG</option></select></div>
+        <div><label for="i-w">Ancho máximo (px)</label>
+          <select id="i-w"><option value="1920">1920</option><option value="1280" selected>1280</option><option value="800">800</option></select></div>
+      </div>
+      <label for="i-q">Calidad: <b id="i-q-v">75</b>%</label>
+      <input type="range" id="i-q" min="30" max="95" value="75">
+      <div class="res" id="i-res"><p class="note">Elige una imagen para ver el resultado.</p></div>
+    </div>
+
+    <!-- QR -->
+    <div class="calc-card tool" id="qr">
+      <h3>Generador de código QR</h3>
+      <p class="note" style="margin:0 0 6px">Para menús, catálogos, perfiles o tu enlace de WhatsApp.</p>
+      <div class="calc-grid">
+        <div><label for="w-num">Número de WhatsApp (con código de país)</label>
+          <input type="tel" id="w-num" placeholder="50375004668"></div>
+        <div><label for="w-msg">Mensaje inicial</label>
+          <input type="text" id="w-msg" placeholder="Hola, quiero hacer un pedido"></div>
+      </div>
+      <button type="button" class="btn btn-wa-full" id="w-make" style="margin-top:12px">Crear enlace de WhatsApp</button>
+      <label for="q-text">Texto o enlace para el QR</label>
+      <input type="text" id="q-text" placeholder="https://...">
+      <div class="calc-actions" style="margin-top:14px">
+        <button type="button" class="btn" id="q-gen">Generar QR</button>
+        <button type="button" class="btn btn-sec" id="q-dl" style="color:var(--azul);border-color:var(--azul);display:none">Descargar PNG</button>
+      </div>
+      <div id="qr-out"></div>
+    </div>
+
+    <!-- DIAGNOSTICO -->
+    <div class="calc-card tool" id="diag">
+      <h3>Diagnóstico rápido de tu equipo</h3>
+      <p class="note" style="margin:0">Lee los datos que tu navegador ya comparte. No se envía nada.</p>
+      <table class="diag" id="d-table"></table>
+      <p class="verdict" id="d-verdict"></p>
+      <a class="btn btn-wa-full" id="d-wa" target="_blank" rel="noopener" style="margin-top:14px">Pedir ayuda por WhatsApp</a>
+    </div>
+
+    <div class="cta">
+      <p class="sub" style="margin-bottom:16px">¿Necesitas algo más a medida? Lo hacemos en menos de 48 horas.</p>
+      <a class="btn" href="pago.html">Ver servicios y contratar</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 GigaFix · Proyecto académico, Universidad Gerardo Barrios · Emprendimiento</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const WA = "50375004668";
+const $ = id => document.getElementById(id);
+
+// Pestañas
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".cat-btn"); if (!b) return;
+  document.querySelectorAll(".cat-btn").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tool").forEach(t => t.classList.toggle("on", t.id === b.dataset.t));
+});
+
+// 1. Contraseñas
+function genPass() {
+  const len = +$("p-len").value;
+  let set = "abcdefghijkmnopqrstuvwxyz";
+  if ($("p-up").checked) set += "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  if ($("p-num").checked) set += "23456789";
+  if ($("p-sym").checked) set += "!@#$%&*?-_+=";
+  const r = crypto.getRandomValues(new Uint32Array(len));
+  const pass = Array.from(r, n => set[n % set.length]).join("");
+  $("p-out").value = pass;
+  const bits = Math.round(len * Math.log2(set.length));
+  $("p-str").textContent = bits >= 100 ? `Muy segura (${bits} bits)` : bits >= 70 ? `Segura (${bits} bits)` : `Débil (${bits} bits): sube la longitud o activa más opciones`;
+}
+["p-len", "p-up", "p-num", "p-sym"].forEach(id => $(id).addEventListener("input", () => { $("p-len-v").textContent = $("p-len").value; genPass(); }));
+$("p-gen").onclick = genPass;
+$("p-copy").onclick = async () => { try { await navigator.clipboard.writeText($("p-out").value); $("p-copy").textContent = "¡Copiada!"; } catch { $("p-out").select(); $("p-copy").textContent = "Selecciona y copia"; } setTimeout(() => $("p-copy").textContent = "Copiar", 1800); };
+genPass();
+
+// 2. Imágenes
+let imgFile = null;
+function compress() {
+  if (!imgFile) return;
+  const img = new Image();
+  img.onload = () => {
+    const mw = +$("i-w").value, s = Math.min(1, mw / img.width);
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    const ctx = c.getContext("2d");
+    if ($("i-fmt").value === "image/jpeg") { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(blob => {
+      const url = URL.createObjectURL(blob), ext = $("i-fmt").value === "image/webp" ? "webp" : "jpg";
+      const kb = n => (n / 1024).toFixed(0) + " KB", ahorro = Math.max(0, Math.round(100 - blob.size / imgFile.size * 100));
+      $("i-res").innerHTML = `<img src="${url}" alt="Vista previa" style="max-height:240px;border-radius:10px"><p style="margin:10px 0"><b>${kb(imgFile.size)}</b> → <b style="color:var(--verde)">${kb(blob.size)}</b> (${ahorro}% menos) · ${c.width}×${c.height}px</p><a class="btn" href="${url}" download="gigafix-imagen.${ext}">Descargar imagen</a>`;
+    }, $("i-fmt").value, +$("i-q").value / 100);
+  };
+  img.src = URL.createObjectURL(imgFile);
+}
+$("i-file").onchange = e => { imgFile = e.target.files[0]; compress(); };
+["i-fmt", "i-w"].forEach(id => $(id).onchange = compress);
+$("i-q").oninput = () => { $("i-q-v").textContent = $("i-q").value; compress(); };
+
+// 3. QR y enlace de WhatsApp
+$("w-make").onclick = () => {
+  const n = $("w-num").value.replace(/\D/g, "");
+  if (!n) { $("w-num").focus(); return; }
+  $("q-text").value = `https://wa.me/${n}` + ($("w-msg").value ? `?text=${encodeURIComponent($("w-msg").value)}` : "");
+  genQR();
+};
+function genQR() {
+  const t = $("q-text").value.trim(); if (!t) { $("q-text").focus(); return; }
+  $("qr-out").innerHTML = "";
+  new QRCode($("qr-out"), { text: t, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+  $("q-dl").style.display = "inline-block";
+}
+$("q-gen").onclick = genQR;
+$("q-dl").onclick = () => {
+  const cv = $("qr-out").querySelector("canvas"); if (!cv) return;
+  const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "gigafix-qr.png"; a.click();
+};
+
+// 4. Diagnóstico
+(function () {
+  const ua = navigator.userAgent;
+  const so = /Windows NT 10/.test(ua) ? "Windows 10/11" : /Windows/.test(ua) ? "Windows (antiguo)" : /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Mac OS/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Desconocido";
+  const nav = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Otro";
+  const ram = navigator.deviceMemory, cores = navigator.hardwareConcurrency, con = navigator.connection;
+  const rows = [
+    ["Sistema operativo", so], ["Navegador", nav],
+    ["Núcleos del procesador", cores || "No disponible"],
+    ["Memoria RAM (aprox.)", ram ? (ram >= 8 ? "8 GB o más" : ram + " GB") : "No disponible"],
+    ["Pantalla", `${screen.width}×${screen.height}`],
+    ["Conexión", con && con.effectiveType ? con.effectiveType.toUpperCase() + (con.downlink ? ` · ~${con.downlink} Mbps` : "") : (navigator.onLine ? "En línea" : "Sin conexión")]
+  ];
+  $("d-table").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+  let v, msg = "Hola GigaFix, hice el diagnóstico de mi equipo (" + so + ", " + nav + (ram ? ", " + ram + " GB RAM" : "") + ") y quiero ayuda.";
+  if (so === "Windows (antiguo)") v = "Tu Windows es antiguo y ya no recibe seguridad. Conviene actualizarlo o formatear.";
+  else if (ram && ram <= 4 && /Windows/.test(so)) v = "Poca memoria para Windows moderno. Una limpieza y optimización puede mejorar mucho la velocidad.";
+  else if (con && ["slow-2g", "2g"].includes(con.effectiveType)) v = "Tu conexión es muy lenta. Podemos revisar tu red y tu Wi-Fi.";
+  else v = "Todo se ve normal. Si aun así va lento, una limpieza y optimización suele ayudar.";
+  $("d-verdict").textContent = v;
+  $("d-wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+})();
+</script>
+</body>
+</html>

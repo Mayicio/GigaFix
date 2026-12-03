@@ -11,22 +11,32 @@
 <header class="nav">
   <div class="container">
     <a class="logo" href="#">Giga<span>Fix</span></a>
-    <a class="btn" href="pago.html">Contratar ahora</a>
+    <div class="nav-actions">
+      <a class="btn btn-wa-nav" href="https://wa.me/50375004668?text=Hola%20GigaFix,%20quisiera%20consultar%20por%20un%20servicio" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn" href="pago.html">Contratar ahora</a>
+    </div>
   </div>
 </header>
 
 <!-- 1. HERO -->
 <section class="hero">
   <div class="container">
-    <div>
+    <div class="reveal">
       <h1>Resuelve tu problema técnico o digital en <em>menos de 48 horas</em></h1>
       <p>Banners, formateo remoto, edición de video y más, con precios fijos desde $12 y talento joven de tu zona. Sin agencias caras ni contratos mensuales.</p>
       <div class="btns">
         <a class="btn" href="pago.html">Empieza hoy, paga seguro</a>
-        <a class="btn btn-sec" href="#como">Ver cómo funciona</a>
+        <a class="btn btn-sec" href="#cotizador">Cotizar por WhatsApp</a>
+        <a class="btn btn-sec" href="herramientas.html">Herramientas gratis</a>
+        <a class="btn btn-sec" href="negocio.html">Para tu negocio</a>
+      </div>
+      <div class="stats-bar">
+        <div><strong class="counter" data-target="48">0</strong><span>h máx. entrega</span></div>
+        <div><strong class="counter" data-target="98">0</strong><span>% satisfacción</span></div>
+        <div><strong>$12</strong><span>precio inicial</span></div>
       </div>
     </div>
-    <div class="hero-img">🛠️💻
+    <div class="hero-img reveal">🛠️💻
       <span class="chip c1">⏱ Entrega en &lt; 48 h</span>
       <span class="chip c2">🔒 Pago protegido</span>
     </div>
@@ -36,10 +46,10 @@
 <!-- 2. PROBLEMA Y SOLUCIÓN -->
 <section>
   <div class="container">
-    <h2>¿Te suena familiar?</h2>
-    <p class="sub">Si tienes un negocio pequeño, la tecnología no debería ser un dolor de cabeza ni un gasto imposible.</p>
+    <h2 class="reveal">¿Te suena familiar?</h2>
+    <p class="sub reveal">Si tienes un negocio pequeño, la tecnología no debería ser un dolor de cabeza ni un gasto imposible.</p>
     <div class="two">
-      <div class="box mal">
+      <div class="box mal reveal">
         <h3>😩 El problema</h3>
         <ul>
           <li>❌ ¿Tu inventario sigue en cuadernos o en un Excel que nadie entiende?</li>
@@ -48,7 +58,7 @@
           <li>❌ No tienes a quién llamar cuando tu computadora falla.</li>
         </ul>
       </div>
-      <div class="box bien">
+      <div class="box bien reveal">
         <h3>✅ La solución GigaFix</h3>
         <ul>
           <li>✔ Catálogo de servicios con <b>precio fijo y transparente</b>.</li>
@@ -61,19 +71,21 @@
   </div>
 </section>
 
-<!-- 3. MOCKUP -->
-<section class="alt">
+<!-- 3. MOCKUP INTERACTIVO -->
+<section class="alt" id="catalogo">
   <div class="container">
     <h2>Así se ve GigaFix por dentro</h2>
-    <p class="sub">Elige un servicio, compara profesionales y paga seguro. Todo en un solo lugar.</p>
+    <p class="sub">Haz clic en cada categoría para explorar los servicios disponibles o pedir uno por WhatsApp.</p>
     <div class="browser">
-      <div class="bar"><i></i><i></i><i></i><span>🔒 gigafix.com/servicios</span></div>
+      <div class="bar"><i></i><i></i><i></i><span id="browser-url">🔒 gigafix.com/servicios/diseno</span></div>
       <div class="mock-body">
-        <div class="cats"><b class="on">Diseño y Multimedia</b><b>Soporte Técnico</b><b>Programación y Redes</b></div>
-        <div class="gigs">
-          <div class="gig"><div class="ic">🎨</div><h4>Banner para redes sociales</h4><small>⭐ 4.9 · Entrega 24 h</small><div class="pr">Desde $15</div></div>
-          <div class="gig"><div class="ic">💾</div><h4>Formateo remoto de PC</h4><small>⭐ 4.8 · Entrega 3 h</small><div class="pr">Desde $12</div></div>
-          <div class="gig"><div class="ic">🎬</div><h4>Edición de video corto</h4><small>⭐ 4.9 · Entrega 48 h</small><div class="pr">Desde $20</div></div>
+        <div class="cats" id="cat-tabs">
+          <button type="button" class="cat-btn on" data-cat="diseno">Diseño y Multimedia</button>
+          <button type="button" class="cat-btn" data-cat="soporte">Soporte Técnico</button>
+          <button type="button" class="cat-btn" data-cat="programacion">Programación y Redes</button>
+        </div>
+        <div class="gigs" id="gigs-container">
+          <!-- Se llena dinámicamente con JavaScript -->
         </div>
       </div>
     </div>
@@ -86,19 +98,56 @@
     <h2>¿Cómo funciona? Solo 3 pasos</h2>
     <p class="sub">Sin presupuestos eternos ni sorpresas.</p>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Elige tu servicio</h3><p>Explora el catálogo, compara portafolios y reseñas, y selecciona el paquete que necesitas.</p></div>
-      <div class="step"><div class="num">2</div><h3>Paga con protección</h3><p>Tu dinero queda en resguardo (escrow). El profesional no lo recibe hasta que tú confirmes.</p></div>
-      <div class="step"><div class="num">3</div><h3>Recibe y aprueba</h3><p>Recibe el trabajo por el chat en menos de 48 horas. Si todo funciona, apruebas y listo.</p></div>
+      <div class="step reveal"><div class="num">1</div><h3>Elige tu servicio</h3><p>Explora el catálogo, compara portafolios y reseñas, y selecciona el paquete que necesitas.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Paga con protección</h3><p>Tu dinero queda en resguardo (escrow). El profesional no lo recibe hasta que tú confirmes.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Recibe y aprueba</h3><p>Recibe el trabajo por el chat en menos de 48 horas. Si todo funciona, apruebas y listo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZADOR RÁPIDO CON WHATSAPP -->
+<section class="alt" id="cotizador">
+  <div class="container">
+    <h2>Calcula tu servicio en segundos</h2>
+    <p class="sub">Selecciona lo que necesitas y envíanos tu solicitud directa a WhatsApp.</p>
+    <div class="calc-card">
+      <div class="calc-grid">
+        <div>
+          <label for="calc-servicio">¿Qué servicio necesitas?</label>
+          <select id="calc-servicio">
+            <option value="15" data-nombre="Banner para redes sociales">🎨 Banner para redes sociales ($15)</option>
+            <option value="12" data-nombre="Formateo y optimización remota">💾 Formateo y optimización remota ($12)</option>
+            <option value="20" data-nombre="Edición de video corto (Reels/TikTok)">🎬 Edición de video corto ($20)</option>
+            <option value="25" data-nombre="Landing page / Catálogo web básico">🌐 Landing page / Catálogo web ($25)</option>
+            <option value="18" data-nombre="Plantilla de inventario automatizada">📊 Plantilla de inventario en Excel/Sheets ($18)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-urgencia">Tiempo de entrega</label>
+          <select id="calc-urgencia">
+            <option value="0" data-texto="Estándar (menos de 48 horas)">⏱ Estándar: &lt; 48 horas (+$0)</option>
+            <option value="5" data-texto="Express (menos de 12 horas)">⚡ Express: &lt; 12 horas (+$5)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-total">
+        <span>Total estimado:</span>
+        <strong id="calc-precio">$15.00</strong>
+      </div>
+      <div class="calc-actions">
+        <button type="button" id="btn-enviar-wa" class="btn btn-wa-full">📲 Pedir este servicio por WhatsApp</button>
+        <a class="btn" href="pago.html">Pagar en línea ahora</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 5. DESGLOSE DE VALOR -->
-<section class="alt">
+<section>
   <div class="container">
     <h2>Mira todo lo que recibes</h2>
     <p class="sub">Ejemplo: Paquete Básico "Banner para redes sociales".</p>
-    <div class="value">
+    <div class="value reveal">
       <h3>🎁 Paquete Básico: Banner</h3>
       <div class="row"><span>Diseño profesional del banner (3 versiones)</span><span>$20</span></div>
       <div class="row"><span>Entrega garantizada en menos de 48 h</span><span>$8</span></div>
@@ -114,31 +163,34 @@
 </section>
 
 <!-- 6. PRUEBA SOCIAL -->
-<section>
+<section class="alt">
   <div class="container">
     <h2>Del caos al control</h2>
     <p class="sub">Lo que cambia cuando delegas lo técnico en GigaFix.</p>
     <div class="ba">
-      <div class="box mal"><h3>😵 ANTES</h3><ul>
+      <div class="box mal reveal"><h3>😵 ANTES</h3><ul>
         <li>📓 Inventario en cuadernos</li><li>🖼 Publicaciones sin diseño</li><li>⏳ Semanas esperando una cotización</li><li>💸 Presupuestos de agencia de $200+</li></ul></div>
-      <div class="box bien"><h3>😎 DESPUÉS</h3><ul>
+      <div class="box bien reveal"><h3>😎 DESPUÉS</h3><ul>
         <li>📊 Inventario digital ordenado</li><li>🎨 Banners profesionales cada semana</li><li>⚡ Entrega en menos de 48 h</li><li>💵 Servicios desde $15, sin contratos</li></ul></div>
     </div>
     <div class="tests">
-      <div class="test"><p>"Pagué $15 por mi banner de ofertas y mi tienda se llenó de clientes el fin de semana."</p><b>Mario, 32 años</b><small>Dueño de tienda de abarrotes</small></div>
-      <div class="test"><p>"Me formatearon la laptop del negocio por la tarde. Sin viajes y sin pagar de más."</p><b>Carla, 28 años</b><small>Dueña de papelería</small></div>
-      <div class="test"><p>"Soy estudiante de Ingeniería y ya gano dinero con lo que sé. Las comisiones son justas."</p><b>Kevin, 21 años</b><small>Freelancer en GigaFix</small></div>
+      <div class="test reveal"><p>"Pagué $15 por mi banner de ofertas y mi tienda se llenó de clientes el fin de semana."</p><b>Mario, 32 años</b><small>Dueño de tienda de abarrotes</small></div>
+      <div class="test reveal"><p>"Me formatearon la laptop del negocio por la tarde. Sin viajes y sin pagar de más."</p><b>Carla, 28 años</b><small>Dueña de papelería</small></div>
+      <div class="test reveal"><p>"Soy estudiante de Ingeniería y ya gano dinero con lo que sé. Las comisiones son justas."</p><b>Kevin, 21 años</b><small>Freelancer en GigaFix</small></div>
     </div>
     <p class="nota">* Testimonios simulados con fines académicos (Buyer Personas del proyecto).</p>
   </div>
 </section>
 
-<!-- 7. FAQ -->
-<section class="alt">
+<!-- 7. FAQ CON BUSCADOR -->
+<section>
   <div class="container">
     <h2>Preguntas frecuentes</h2>
     <p class="sub">Resolvemos tus dudas antes de que las tengas.</p>
-    <div class="faq">
+    <div class="faq-search-box">
+      <input type="text" id="faq-search" placeholder="🔍 Buscar duda (ej. pago, tiempo, cancelar, seguridad)...">
+    </div>
+    <div class="faq" id="faq-list">
       <details><summary>¿Necesito descargar algo para usar GigaFix?</summary><p>No. Funciona desde el navegador de tu celular o computadora. Solo para soporte remoto el profesional puede pedirte una herramienta de acceso temporal, y siempre con tu permiso.</p></details>
       <details><summary>¿Mis datos y mi dinero están seguros?</summary><p>Sí. Tus pagos quedan en resguardo (escrow) y tus datos se usan solo para completar el servicio.</p></details>
       <details><summary>¿Cómo funciona la protección de compra (escrow)?</summary><p>Retenemos tu pago hasta que confirmes que el trabajo quedó funcional. Solo entonces se libera al profesional.</p></details>
@@ -157,10 +209,27 @@
     <div class="garantia">🛡 Pago protegido · Garantía de satisfacción</div>
     <h2>Tu problema técnico resuelto en menos de 48 horas</h2>
     <p>Si no queda funcionando, no se libera tu dinero. Cero riesgo para ti.</p>
-    <a class="btn" href="pago.html">Contratar ahora, sin riesgo</a>
+    <div class="btns" style="justify-content:center;">
+      <a class="btn" href="pago.html">Contratar ahora, sin riesgo</a>
+      <a class="btn btn-wa-full" href="https://wa.me/50375004668?text=Hola%20GigaFix,%20necesito%20ayuda%20con%20un%20problema%20t%C3%A9cnico" target="_blank" rel="noopener">💬 Escribir al WhatsApp</a>
+    </div>
   </div>
 </section>
 
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a href="https://wa.me/50375004668?text=Hola%20GigaFix,%20vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n"
+   class="wa-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chatear por WhatsApp con GigaFix">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.41 2.08 7.77L.38 31.5l7.95-2.08A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.72 1.24 1.26-4.6-.32-.51A12.82 12.82 0 0 1 3.12 16C3.12 8.89 8.89 3.12 16 3.12S28.88 8.89 28.88 16 23.11 28.88 16 28.88zm7.06-9.63c-.39-.19-2.29-1.13-2.64-1.26-.36-.13-.61-.19-.87.19-.26.39-1 1.26-1.23 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.93-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.17-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.48-.03-.68-.1-.19-.87-2.1-1.19-2.87-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.68.1-1.03.48-.36.39-1.36 1.33-1.36 3.23s1.39 3.75 1.58 4.01c.19.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.21.82.93.3 1.78.25 2.45.15.75-.11 2.29-.94 2.61-1.84.32-.9.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/>
+  </svg>
+  <span class="wa-tooltip">¿Dudas? Escríbenos</span>
+</a>
+
 <footer>© 2026 GigaFix · Proyecto académico, Universidad Gerardo Barrios · Emprendimiento</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

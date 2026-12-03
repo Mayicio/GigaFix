@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas para tu negocio | GigaFix</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tool{display:none}.tool.on{display:block}
+.calc-card{max-width:780px}
+.calc-card input{width:100%;padding:11px;border:1.5px solid #d5dbe7;border-radius:10px;font-size:.95rem}
+input[type=color]{padding:2px;height:44px}
+.irow{display:grid;grid-template-columns:3fr 1fr 1fr auto;gap:8px;margin-bottom:8px}
+.irow button{background:#fff1ee;border:0;border-radius:10px;padding:0 12px;cursor:pointer;color:#c0392b;font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+.tbl th{text-align:left;color:var(--azul);border-bottom:2px solid var(--azul);padding:8px 4px}
+.tbl td{padding:8px 4px;border-bottom:1px dashed #d5dbe7}
+.tbl .low{color:#c0392b;font-weight:700}
+.tbl button{border:0;background:none;cursor:pointer;color:#c0392b}
+.note{color:var(--gris);font-size:.85rem;margin-top:10px}
+#b-cv{width:100%;height:auto;border-radius:10px;margin-top:14px;box-shadow:0 6px 20px rgba(27,42,73,.15)}
+.cta{margin-top:40px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+@media(max-width:800px){.irow{grid-template-columns:1fr 1fr}.irow input:first-child{grid-column:1/-1}.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="index.html">Giga<span>Fix</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-wa-nav" href="herramientas.html">Más herramientas</a>
+      <a class="btn" href="pago.html">Contratar ahora</a>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="container">
+    <h2>Herramientas para tu negocio</h2>
+    <p class="sub">Haz cotizaciones, controla tu inventario y crea banners sin pagar ni registrarte. Tus datos se quedan en tu navegador.</p>
+
+    <div class="cats" id="tabs" style="justify-content:center">
+      <button type="button" class="cat-btn on" data-t="cot">Cotizaciones en PDF</button>
+      <button type="button" class="cat-btn" data-t="inv">Inventario</button>
+      <button type="button" class="cat-btn" data-t="ban">Creador de banners</button>
+    </div>
+
+    <!-- COTIZACION -->
+    <div class="calc-card tool on" id="cot">
+      <h3>Generador de cotizaciones</h3>
+      <div class="calc-grid">
+        <div><label for="c-neg">Tu negocio</label><input id="c-neg" placeholder="Ej. Papelería Carla"></div>
+        <div><label for="c-cli">Cliente</label><input id="c-cli" placeholder="Nombre del cliente"></div>
+      </div>
+      <label>Productos o servicios</label>
+      <div id="c-items"></div>
+      <button type="button" class="btn btn-sec" id="c-add" style="color:var(--azul);border-color:var(--azul);padding:8px 16px">+ Agregar línea</button>
+      <div class="calc-total"><span>Total:</span><strong id="c-tot">$0.00</strong></div>
+      <button type="button" class="btn" id="c-pdf" style="width:100%">Abrir para imprimir o guardar como PDF</button>
+      <p class="note">En la ventana de impresión, elige "Guardar como PDF".</p>
+    </div>
+
+    <!-- INVENTARIO -->
+    <div class="calc-card tool" id="inv">
+      <h3>Inventario simple</h3>
+      <div class="g3" style="grid-template-columns:2fr 1fr 1fr auto;align-items:end">
+        <div><label for="v-n">Producto</label><input id="v-n"></div>
+        <div><label for="v-q">Cantidad</label><input id="v-q" type="number" min="0"></div>
+        <div><label for="v-p">Precio ($)</label><input id="v-p" type="number" min="0" step="0.01"></div>
+        <button type="button" class="btn" id="v-add" style="padding:12px 18px">Agregar</button>
+      </div>
+      <table class="tbl"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Valor</th><th></th></tr></thead><tbody id="v-body"></tbody></table>
+      <div class="calc-total"><span>Valor del inventario:</span><strong id="v-tot">$0.00</strong></div>
+      <button type="button" class="btn btn-wa-full" id="v-csv">Descargar para Excel (CSV)</button>
+      <p class="note">Se guarda solo en este navegador. Los productos con 3 unidades o menos se marcan en rojo.</p>
+    </div>
+
+    <!-- BANNER -->
+    <div class="calc-card tool" id="ban">
+      <h3>Creador de banners</h3>
+      <div class="calc-grid">
+        <div><label for="b-t">Título</label><input id="b-t" value="¡Oferta del fin de semana!"></div>
+        <div><label for="b-s">Texto de apoyo</label><input id="b-s" value="Hasta 30% de descuento"></div>
+      </div>
+      <div class="g3" style="margin-top:6px">
+        <div><label for="b-c1">Color 1</label><input type="color" id="b-c1" value="#1B2A49"></div>
+        <div><label for="b-c2">Color 2</label><input type="color" id="b-c2" value="#FF7A18"></div>
+        <div><label for="b-fg">Texto</label><input type="color" id="b-fg" value="#ffffff"></div>
+      </div>
+      <label for="b-sz">Tamaño</label>
+      <select id="b-sz"><option value="1080x1080">Publicación cuadrada (1080×1080)</option><option value="1080x1350">Publicación vertical (1080×1350)</option><option value="1200x630">Facebook / enlace (1200×630)</option></select>
+      <canvas id="b-cv" width="1080" height="1080"></canvas>
+      <button type="button" class="btn" id="b-dl" style="width:100%;margin-top:14px">Descargar PNG</button>
+    </div>
+
+    <div class="cta">
+      <p class="sub" style="margin-bottom:16px">¿Quieres un diseño profesional o un sistema a tu medida?</p>
+      <a class="btn" href="pago.html">Ver servicios y contratar</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 GigaFix · Proyecto académico, Universidad Gerardo Barrios · Emprendimiento</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = n => "$" + n.toFixed(2);
+
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".cat-btn"); if (!b) return;
+  document.querySelectorAll(".cat-btn").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tool").forEach(t => t.classList.toggle("on", t.id === b.dataset.t));
+});
+
+// ---- Cotización ----
+function addRow(d = "", q = 1, p = "") {
+  const r = document.createElement("div"); r.className = "irow";
+  r.innerHTML = `<input placeholder="Descripción" value="${esc(d)}" aria-label="Descripción"><input type="number" min="1" value="${q}" aria-label="Cantidad"><input type="number" min="0" step="0.01" placeholder="Precio" value="${p}" aria-label="Precio"><button type="button" aria-label="Quitar línea">✕</button>`;
+  r.querySelector("button").onclick = () => { r.remove(); calc(); };
+  r.addEventListener("input", calc);
+  $("c-items").appendChild(r);
+}
+function rows() {
+  return [...$("c-items").children].map(r => { const i = r.querySelectorAll("input"); return { d: i[0].value.trim(), q: +i[1].value || 0, p: +i[2].value || 0 }; }).filter(x => x.d);
+}
+function calc() { $("c-tot").textContent = money(rows().reduce((s, x) => s + x.q * x.p, 0)); }
+$("c-add").onclick = () => addRow();
+addRow();
+$("c-pdf").onclick = () => {
+  const it = rows(); if (!it.length) { alert("Agrega al menos una línea con descripción."); return; }
+  const tot = it.reduce((s, x) => s + x.q * x.p, 0), f = new Date().toLocaleDateString("es-SV");
+  const w = window.open("", "_blank"); if (!w) { alert("Permite las ventanas emergentes para ver la cotización."); return; }
+  w.document.write(`<html><head><meta charset="UTF-8"><title>Cotización</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;color:#233044}h1{color:#1B2A49;margin-bottom:4px}table{width:100%;border-collapse:collapse;margin-top:24px}th{background:#1B2A49;color:#fff;text-align:left;padding:10px}td{padding:10px;border-bottom:1px solid #ddd}.r{text-align:right}.t{font-size:1.3rem;font-weight:700;text-align:right;margin-top:18px}small{color:#6B778C}</style></head><body><h1>Cotización</h1><p><b>${esc($("c-neg").value || "Mi negocio")}</b><br>Para: ${esc($("c-cli").value || "Cliente")}<br><small>Fecha: ${f}</small></p><table><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Subtotal</th></tr>${it.map(x => `<tr><td>${esc(x.d)}</td><td class="r">${x.q}</td><td class="r">${money(x.p)}</td><td class="r">${money(x.q * x.p)}</td></tr>`).join("")}</table><p class="t">Total: ${money(tot)}</p><p><small>Cotización generada con GigaFix. Válida por 15 días.</small></p></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+};
+
+// ---- Inventario ----
+let inv = [];
+try { inv = JSON.parse(localStorage.getItem("gf_inv") || "[]"); } catch { inv = []; }
+function saveInv() { try { localStorage.setItem("gf_inv", JSON.stringify(inv)); } catch {} }
+function renderInv() {
+  $("v-body").innerHTML = inv.length ? inv.map((x, i) => `<tr><td>${esc(x.n)}</td><td class="${x.q <= 3 ? "low" : ""}">${x.q}</td><td>${money(x.p)}</td><td>${money(x.q * x.p)}</td><td><button type="button" data-i="${i}" aria-label="Eliminar ${esc(x.n)}">✕</button></td></tr>`).join("") : `<tr><td colspan="5" class="note">Aún no hay productos. Agrega el primero arriba.</td></tr>`;
+  $("v-tot").textContent = money(inv.reduce((s, x) => s + x.q * x.p, 0));
+}
+$("v-add").onclick = () => {
+  const n = $("v-n").value.trim(), q = parseInt($("v-q").value), p = parseFloat($("v-p").value);
+  if (!n || isNaN(q) || isNaN(p)) { $("v-n").focus(); return; }
+  inv.push({ n, q, p }); saveInv(); renderInv();
+  ["v-n", "v-q", "v-p"].forEach(id => $(id).value = ""); $("v-n").focus();
+};
+$("v-body").onclick = e => { const b = e.target.closest("button"); if (!b) return; inv.splice(+b.dataset.i, 1); saveInv(); renderInv(); };
+$("v-csv").onclick = () => {
+  if (!inv.length) return;
+  const csv = "Producto,Cantidad,Precio,Valor\n" + inv.map(x => `"${x.n.replace(/"/g, '""')}",${x.q},${x.p},${(x.q * x.p).toFixed(2)}`).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = "inventario-gigafix.csv"; a.click();
+};
+renderInv();
+
+// ---- Banner ----
+const cv = $("b-cv"), cx = cv.getContext("2d");
+function wrap(t, x, y, mw, lh) {
+  let line = "", ls = [];
+  t.split(" ").forEach(w => { const test = line + w + " "; if (cx.measureText(test).width > mw && line) { ls.push(line); line = w + " "; } else line = test; });
+  ls.push(line); ls.forEach((l, i) => cx.fillText(l.trim(), x, y + i * lh)); return ls.length;
+}
+function draw() {
+  const [w, h] = $("b-sz").value.split("x").map(Number); cv.width = w; cv.height = h;
+  const g = cx.createLinearGradient(0, 0, w, h); g.addColorStop(0, $("b-c1").value); g.addColorStop(1, $("b-c2").value);
+  cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+  cx.fillStyle = $("b-fg").value; cx.textAlign = "center"; cx.textBaseline = "middle";
+  const fs = Math.round(w * 0.085); cx.font = `800 ${fs}px "Segoe UI",Arial,sans-serif`;
+  const n = wrap($("b-t").value, w / 2, h * 0.42, w * 0.8, fs * 1.15);
+  cx.font = `500 ${Math.round(fs * 0.5)}px "Segoe UI",Arial,sans-serif`;
+  cx.fillText($("b-s").value, w / 2, h * 0.42 + n * fs * 1.15 + fs * 0.4);
+  cx.globalAlpha = .7; cx.font = `600 ${Math.round(fs * 0.3)}px "Segoe UI",Arial,sans-serif`;
+  cx.fillText("Diseñado con GigaFix", w / 2, h * 0.94); cx.globalAlpha = 1;
+}
+["b-t", "b-s", "b-c1", "b-c2", "b-fg", "b-sz"].forEach(id => $(id).addEventListener("input", draw));
+$("b-dl").onclick = () => { const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "banner-gigafix.png"; a.click(); };
+draw();
+</script>
+</body>
+</html>
